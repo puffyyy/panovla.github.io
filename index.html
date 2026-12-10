@@ -206,7 +206,7 @@
           We develop a whole-body teleoperation system and a panorama-aware VLA policy. The system enables coordinated control of a wheeled bimanual robot through a single VR interface and supports the acquisition of a real-world mobile manipulation dataset comprising 5.5 hours of multimodal demonstrations. Building on this dataset, we propose PanoVLA, a panorama-aware vision-language-action policy for mobile bimanual manipulation.
         </p>
         <p>
-          PanoVLA introduces global spatial context through dedicated panorama encoding and fusion modules, enabling effective integration of panoramic observations with language instructions and robot states for action generation. In four real-world tasks, PanoVLA achieves an average stage completion rate of 91.3% and an end-to-end success rate of 73.4%, substantially outperforming local-view baselines.
+          PanoVLA introduces global spatial context through dedicated panorama encoding and fusion modules, enabling effective integration of panoramic observations with language instructions and robot states for action generation. Across four real-world tasks, PanoVLA achieves an average stage completion rate of 89.9% and an end-to-end success rate of 70.8%, substantially outperforming the local-view baseline.
         </p>
       </section>
 
@@ -325,43 +325,41 @@
           </article>
         </div>
 
-        <p>
-          PanoVLA improves both intermediate stage completion and full task completion across the four real-world mobile manipulation tasks. The average stage completion rate reaches 91.3%, and the average end-to-end success rate reaches 73.4%.
-        </p>
-
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>Method</th>
-                <th>Avg. SCR</th>
-                <th>Avg. SR</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td>π0.5</td>
-                <td>58.6%</td>
-                <td>30.0%</td>
-              </tr>
-              <tr>
-                <td>π0.5 w/ Pano</td>
-                <td>80.8%</td>
-                <td>56.7%</td>
-              </tr>
-              <tr>
-                <td>π0.5 w/ Stacked Pano</td>
-                <td>70.4%</td>
-                <td>38.3%</td>
-              </tr>
-              <tr class="best">
-                <td>PanoVLA</td>
-                <td>91.3%</td>
-                <td>73.4%</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
+        <figure class="performance" aria-labelledby="performance-title">
+          <h3 id="performance-title">Average performance across four tasks</h3>
+          <p>PanoVLA leads the strongest baseline by <strong>13.2 percentage points</strong> in stage completion (SCR) and <strong>18.3 points</strong> in end-to-end success (SR).</p>
+          <div class="plot-axis" aria-hidden="true">
+            <span>0%</span><span>25%</span><span>50%</span><span>75%</span><span>100%</span>
+          </div>
+          <dl>
+            <div class="method">
+              <dt>PanoVLA</dt>
+              <dd><span>SCR</span><span class="bar" style="--mean: 89.9%"></span><span>89.9 <small>± 2.0</small></span></dd>
+              <dd><span>SR</span><span class="bar" style="--mean: 70.8%"></span><span>70.8 <small>± 3.5</small></span></dd>
+            </div>
+            <div class="method">
+              <dt>π<sub>0.5</sub> + panorama image</dt>
+              <dd><span>SCR</span><span class="bar" style="--mean: 76.7%"></span><span>76.7 <small>± 5.8</small></span></dd>
+              <dd><span>SR</span><span class="bar" style="--mean: 52.5%"></span><span>52.5 <small>± 5.9</small></span></dd>
+            </div>
+            <div class="method">
+              <dt>π<sub>0.5</sub> + stacked views</dt>
+              <dd><span>SCR</span><span class="bar" style="--mean: 68.3%"></span><span>68.3 <small>± 3.0</small></span></dd>
+              <dd><span>SR</span><span class="bar" style="--mean: 35.8%"></span><span>35.8 <small>± 3.5</small></span></dd>
+            </div>
+            <div class="method">
+              <dt>π<sub>0.5</sub></dt>
+              <dd><span>SCR</span><span class="bar" style="--mean: 57.9%"></span><span>57.9 <small>± 1.0</small></span></dd>
+              <dd><span>SR</span><span class="bar" style="--mean: 29.2%"></span><span>29.2 <small>± 1.2</small></span></dd>
+            </div>
+            <div class="method">
+              <dt>π<sub>0.5</sub> + panorama tokens</dt>
+              <dd><span>SCR</span><span class="bar" style="--mean: 52.1%"></span><span>52.1 <small>± 1.6</small></span></dd>
+              <dd><span>SR</span><span class="bar" style="--mean: 21.7%"></span><span>21.7 <small>± 4.7</small></span></dd>
+            </div>
+          </dl>
+          <figcaption>Values are percentages (mean ± sample standard deviation) across two rounds of 15 trials per method per task.</figcaption>
+        </figure>
       </section>
 
       <section id="citation" class="section narrow">
