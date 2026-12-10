@@ -447,13 +447,15 @@ tr:last-child td {
 }
 
 pre {
-  overflow-x: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
   padding: 18px;
   border: 1px solid var(--line);
   border-radius: 8px;
   background: #202724;
   color: #eef8f2;
-  line-height: 1.45;
+  font-size: 0.875rem;
+  line-height: 1.55;
 }
 
 .copy-status {
